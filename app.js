@@ -614,8 +614,8 @@
     dom.companyList.innerHTML = `
       <div class="empty-state">
         <div class="empty-icon">🔍</div>
-        <h2>周辺の企業データを検索しています...</h2>
-        <p>OpenStreetMap・Wikipedia・Wikidata法人データベースから半径 ${(radiusMeters / 1000).toFixed(1)}km 以内の企業を取得中です。</p>
+        <h2>周辺の企業データを検索中...</h2>
+        <p>OpenStreetMap・Wikipedia・Wikidata法人データベースから半径 ${(radiusMeters / 1000).toFixed(1)}km 以内の企業を取得中</p>
       </div>
     `;
 
@@ -668,7 +668,7 @@
 
     if (!anySucceeded) {
       state.companies = [];
-      applyFiltersAndRender("通信エラーが発生しました。ネットワーク接続をご確認のうえ再試行してください。");
+      applyFiltersAndRender("通信エラー。ネットワーク接続を確認して再試行");
       return;
     }
 
@@ -680,7 +680,7 @@
     }
 
     applyFiltersAndRender();
-    showToast(`周辺 ${state.companies.length} 件の企業・事業所を取得しました`);
+    showToast(`周辺 ${state.companies.length} 件の企業・事業所を取得`);
   }
 
   // Filtering, Sorting & Rendering
@@ -794,13 +794,13 @@
       const msg =
         customEmptyMessage ||
         (state.activeCategory === "saved"
-          ? "保存済みの企業はまだありません。気になる企業カードの「☆」ボタンを押すとここに保存されます。"
-          : "条件に一致する企業が見つかりませんでした。検索範囲を広げる（半径3km・5kmなど）か、別のカテゴリをお試しください。");
+          ? "保存済みの企業はまだない。企業カードの「☆」を押すとここに保存"
+          : "条件に一致する企業なし。検索範囲を広げる（半径3km・5kmなど）か、別のカテゴリを選択");
 
       dom.companyList.innerHTML = `
         <div class="empty-state">
           <div class="empty-icon">🏢</div>
-          <h2>該当する企業がありません</h2>
+          <h2>該当する企業なし</h2>
           <p>${escapeHtml(msg)}</p>
         </div>
       `;
@@ -915,10 +915,10 @@
   function toggleBookmark(comp) {
     if (state.savedMap[comp.id]) {
       delete state.savedMap[comp.id];
-      showToast(`「${comp.name}」の保存を解除しました`, 2200);
+      showToast(`「${comp.name}」の保存を解除`, 2200);
     } else {
       state.savedMap[comp.id] = { ...comp };
-      showToast(`「${comp.name}」を保存しました`, 2200);
+      showToast(`「${comp.name}」を保存`, 2200);
     }
     persistSavedMap();
     applyFiltersAndRender();
@@ -927,7 +927,7 @@
   // Browser Geolocation Handler with High-Accuracy -> Low-Accuracy Fallback
   function triggerGeolocation() {
     if (!navigator.geolocation) {
-      showToast("お使いのブラウザは現在地取得（Geolocation API）に対応していません。駅名検索をご利用ください。");
+      showToast("このブラウザは現在地取得（Geolocation API）に非対応。駅名検索を使用");
       return;
     }
 
@@ -945,9 +945,9 @@
       dom.locateBtn.disabled = false;
       dom.statusBadge.classList.add("hidden");
       if (err.code === 1) {
-        showToast("位置情報の利用が許可されませんでした。ブラウザの許可設定を確認するか、上の検索欄から駅名・住所で検索してください。", 5000);
+        showToast("位置情報の利用が許可されなかった。ブラウザの許可設定を確認するか、上の検索欄で駅名・住所を検索", 5000);
       } else {
-        showToast("現在地を取得できませんでした。駅名・住所検索または地図の中心検索をお試しください。", 4500);
+        showToast("現在地を取得できなかった。駅名・住所検索か地図の中心検索を使用", 4500);
       }
     };
 
@@ -1010,10 +1010,10 @@
       }
 
       dom.statusBadge.classList.add("hidden");
-      showToast(`「${trimmed}」の場所が見つかりませんでした。別の駅名や市区町村名をお試しください。`);
+      showToast(`「${trimmed}」の場所が見つからない。別の駅名や市区町村名で検索`);
     } catch {
       dom.statusBadge.classList.add("hidden");
-      showToast("場所検索中に通信エラーが発生しました。");
+      showToast("場所検索中に通信エラー");
     }
   }
 
@@ -1075,7 +1075,7 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
-    showToast(`${state.filteredCompanies.length} 件の企業リストをCSV出力しました`);
+    showToast(`${state.filteredCompanies.length} 件の企業リストをCSV出力`);
   }
 
   function setActiveCategoryChip(cat) {
