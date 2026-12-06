@@ -119,7 +119,7 @@
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors | Wikidata / Wikipedia'
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL) | 企業情報: <a href="https://ja.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 4.0</a>) / <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0)'
   }).addTo(map);
 
   const markersLayer = L.layerGroup().addTo(map);
