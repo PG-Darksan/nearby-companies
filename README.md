@@ -2,7 +2,7 @@
 
 ブラウザの現在地取得（Geolocation API）を利用して、現在地周辺の**企業・オフィス・上場企業本社・工場・専門事業所**を地図とリストで素早く検索できる Web アプリです。
 
-🌐 **公開URL (GitHub Pages)**: https://pg-darksan.github.io/nearby-companies/
+🌐 **公開URL (GitHub Pages)**: https://nearby-companies.hisator-notebook.com/
 
 ## 主な機能
 
